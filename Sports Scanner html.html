@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:5173/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="./Sports Scanner html_files/client"></script>
+
+    
+    <link rel="icon" type="image/svg+xml" href="http://localhost:5173/vite.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Scanner</title>
+  <link type="text/css" rel="stylesheet" id="dark-mode-custom-link"><link type="text/css" rel="stylesheet" id="dark-mode-general-link"><style lang="en" type="text/css" id="dark-mode-custom-style"></style><style lang="en" type="text/css" id="dark-mode-native-style"></style><style lang="en" type="text/css" id="dark-mode-native-sheet"></style><style type="text/css" data-vite-dev-id="C:/repo/odds/src/index.css">/* Cleared to avoid conflicts with App.css */</style><style type="text/css" data-vite-dev-id="C:/repo/odds/src/App.css">:root {
+  --bg-color: #030014;
+  /* Deep dark blue/black */
+  --card-bg: #110c2d;
+  /* Slightly lighter dark violet tint */
+  --primary: #8b5cf6;
+  /* Violet */
+  --primary-glow: #7c3aed;
+  --accent: #d8b4fe;
+  /* Light violet */
+  --text-main: #ffffff;
+  --text-secondary: #a78bfa;
+  --border: rgba(139, 92, 246, 0.3);
+  --glass: rgba(17, 12, 45, 0.7);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15) 0%, transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(124, 58, 237, 0.15) 0%, transparent 25%);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  font-weight: 400;
+}
+
+/* Filters Section */
+.filters {
+  background: rgba(17, 12, 45, 0.6);
+  backdrop-filter: blur(12px);
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.filter-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.filter-group input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.filter-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.scan-btn {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%);
+  color: white;
+  border: none;
+  padding: 0 2.5rem;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 56px;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.scan-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.6);
+  filter: brightness(1.1);
+}
+
+.scan-btn:active {
+  transform: translateY(0);
+}
+
+.scan-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Event List */
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Event Card */
+.event-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, transparent 0%, rgba(139, 92, 246, 0.05) 100%);
+  pointer-events: none;
+}
+
+.event-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(139, 92, 246, 0.2);
+  border-color: var(--primary);
+  z-index: 10;
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sport-tag {
+  background: rgba(139, 92, 246, 0.2);
+  color: var(--accent);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.event-time {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-feature-settings: "tnum";
+}
+
+.teams {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.team {
+  flex: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.vs {
+  color: var(--primary);
+  font-size: 1.2rem;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* Odds Section */
+.odds-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.bookmaker {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: background 0.2s;
+}
+
+.bookmaker:hover {
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.bookmaker-name {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: block;
+  letter-spacing: 0.05em;
+}
+
+.outcomes {
+  display: flex;
+  justify-content: space-between;
+}
+
+.outcome {
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.outcome strong {
+  color: var(--accent);
+  margin-left: 0.5rem;
+}
+
+/* Error & Loading */
+.error-message {
+  background: rgba(220, 38, 38, 0.1);
+  color: #fca5a5;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  padding: 1.5rem;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 6rem 2rem;
+  color: var(--text-secondary);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+  border-radius: 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.loading {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 1.2rem;
+  text-align: center;
+  padding: 4rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.5;
+  }
+}
+
+/* Create a glowing button for Polymarket */
+.polymarket-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+}
+
+.polymarket-link:hover {
+  background: var(--primary);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+  border-color: transparent;
+}</style></head>
+  <body>
+    <div id="root"><div class="container"><header><h1>Sports Event Scanner</h1><p class="subtitle">Scan for betting opportunities across major sports</p></header><div class="filters"><div class="filter-group"><label>Time Range (Hours)</label><input min="0.5" step="0.5" type="number" value="24"></div><div class="filter-group"><label>Min Odds</label><input step="0.01" placeholder="e.g. 1.5" type="number" value=""></div><div class="filter-group"><label>Max Odds</label><input step="0.01" placeholder="e.g. 3.0" type="number" value=""></div><button class="scan-btn">Scan Now</button></div><div class="event-list"><div class="event-card"><div class="event-header"><span class="sport-tag">NBA</span><span class="event-time">08/02/2026, 00:10:00</span></div><div class="teams"><div class="team home">San Antonio Spurs</div><div class="vs">vs</div><div class="team away">Dallas Mavericks</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Dallas Mavericks: <strong>4.6</strong></span><span class="outcome">San Antonio Spurs: <strong>1.22</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">LowVig.ag</span><div class="outcomes"><span class="outcome">Dallas Mavericks: <strong>4.64</strong></span><span class="outcome">San Antonio Spurs: <strong>1.22</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">BetOnline.ag</span><div class="outcomes"><span class="outcome">Dallas Mavericks: <strong>4.58</strong></span><span class="outcome">San Antonio Spurs: <strong>1.22</strong></span></div></div></div><a href="https://polymarket.com/search?q=San%20Antonio%20Spurs%20Dallas%20Mavericks" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">NBA</span><span class="event-time">08/02/2026, 01:10:00</span></div><div class="teams"><div class="team home">Orlando Magic</div><div class="vs">vs</div><div class="team away">Utah Jazz</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Orlando Magic: <strong>1.34</strong></span><span class="outcome">Utah Jazz: <strong>3.35</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">LowVig.ag</span><div class="outcomes"><span class="outcome">Orlando Magic: <strong>1.35</strong></span><span class="outcome">Utah Jazz: <strong>3.37</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">BetOnline.ag</span><div class="outcomes"><span class="outcome">Orlando Magic: <strong>1.35</strong></span><span class="outcome">Utah Jazz: <strong>3.34</strong></span></div></div></div><a href="https://polymarket.com/search?q=Orlando%20Magic%20Utah%20Jazz" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">NBA</span><span class="event-time">08/02/2026, 01:40:00</span></div><div class="teams"><div class="team home">Atlanta Hawks</div><div class="vs">vs</div><div class="team away">Charlotte Hornets</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Atlanta Hawks: <strong>2.14</strong></span><span class="outcome">Charlotte Hornets: <strong>1.75</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">Atlanta Hawks: <strong>2.1</strong></span><span class="outcome">Charlotte Hornets: <strong>1.77</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">LowVig.ag</span><div class="outcomes"><span class="outcome">Atlanta Hawks: <strong>2.12</strong></span><span class="outcome">Charlotte Hornets: <strong>1.78</strong></span></div></div></div><a href="https://polymarket.com/search?q=Atlanta%20Hawks%20Charlotte%20Hornets" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">NBA</span><span class="event-time">08/02/2026, 02:10:00</span></div><div class="teams"><div class="team home">Chicago Bulls</div><div class="vs">vs</div><div class="team away">Denver Nuggets</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Chicago Bulls: <strong>3.3</strong></span><span class="outcome">Denver Nuggets: <strong>1.36</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">Chicago Bulls: <strong>3.2</strong></span><span class="outcome">Denver Nuggets: <strong>1.37</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">BetRivers</span><div class="outcomes"><span class="outcome">Chicago Bulls: <strong>3.15</strong></span><span class="outcome">Denver Nuggets: <strong>1.36</strong></span></div></div></div><a href="https://polymarket.com/search?q=Chicago%20Bulls%20Denver%20Nuggets" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">NBA</span><span class="event-time">08/02/2026, 02:40:00</span></div><div class="teams"><div class="team home">Los Angeles Lakers</div><div class="vs">vs</div><div class="team away">Golden State Warriors</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Golden State Warriors: <strong>2.14</strong></span><span class="outcome">Los Angeles Lakers: <strong>1.75</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">MyBookie.ag</span><div class="outcomes"><span class="outcome">Golden State Warriors: <strong>2.03</strong></span><span class="outcome">Los Angeles Lakers: <strong>1.79</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">Golden State Warriors: <strong>2.05</strong></span><span class="outcome">Los Angeles Lakers: <strong>1.8</strong></span></div></div></div><a href="https://polymarket.com/search?q=Los%20Angeles%20Lakers%20Golden%20State%20Warriors" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">NBA</span><span class="event-time">08/02/2026, 03:10:00</span></div><div class="teams"><div class="team home">Phoenix Suns</div><div class="vs">vs</div><div class="team away">Philadelphia 76ers</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Philadelphia 76ers: <strong>2.2</strong></span><span class="outcome">Phoenix Suns: <strong>1.7</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">Philadelphia 76ers: <strong>2.14</strong></span><span class="outcome">Phoenix Suns: <strong>1.74</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">LowVig.ag</span><div class="outcomes"><span class="outcome">Philadelphia 76ers: <strong>2.17</strong></span><span class="outcome">Phoenix Suns: <strong>1.75</strong></span></div></div></div><a href="https://polymarket.com/search?q=Phoenix%20Suns%20Philadelphia%2076ers" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">NBA</span><span class="event-time">08/02/2026, 04:00:00</span></div><div class="teams"><div class="team home">Portland Trail Blazers</div><div class="vs">vs</div><div class="team away">Memphis Grizzlies</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Memphis Grizzlies: <strong>3.7</strong></span><span class="outcome">Portland Trail Blazers: <strong>1.3</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">MyBookie.ag</span><div class="outcomes"><span class="outcome">Memphis Grizzlies: <strong>3.71</strong></span><span class="outcome">Portland Trail Blazers: <strong>1.28</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">Memphis Grizzlies: <strong>3.6</strong></span><span class="outcome">Portland Trail Blazers: <strong>1.31</strong></span></div></div></div><a href="https://polymarket.com/search?q=Portland%20Trail%20Blazers%20Memphis%20Grizzlies" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">NBA</span><span class="event-time">08/02/2026, 04:10:00</span></div><div class="teams"><div class="team home">Sacramento Kings</div><div class="vs">vs</div><div class="team away">Cleveland Cavaliers</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Cleveland Cavaliers: <strong>1.12</strong></span><span class="outcome">Sacramento Kings: <strong>6.6</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">MyBookie.ag</span><div class="outcomes"><span class="outcome">Cleveland Cavaliers: <strong>1.14</strong></span><span class="outcome">Sacramento Kings: <strong>5.91</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">Cleveland Cavaliers: <strong>1.14</strong></span><span class="outcome">Sacramento Kings: <strong>6</strong></span></div></div></div><a href="https://polymarket.com/search?q=Sacramento%20Kings%20Cleveland%20Cavaliers" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">Bundesliga - Germany</span><span class="event-time">08/02/2026, 15:30:00</span></div><div class="teams"><div class="team home">1. FC Köln</div><div class="vs">vs</div><div class="team away">RB Leipzig</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">1. FC Köln: <strong>3.4</strong></span><span class="outcome">RB Leipzig: <strong>2</strong></span><span class="outcome">Draw: <strong>3.8</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">1. FC Köln: <strong>3.25</strong></span><span class="outcome">RB Leipzig: <strong>1.95</strong></span><span class="outcome">Draw: <strong>3.75</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">BetOnline.ag</span><div class="outcomes"><span class="outcome">1. FC Köln: <strong>3.43</strong></span><span class="outcome">RB Leipzig: <strong>1.98</strong></span><span class="outcome">Draw: <strong>3.95</strong></span></div></div></div><a href="https://polymarket.com/search?q=1.%20FC%20K%C3%B6ln%20RB%20Leipzig" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">Bundesliga - Germany</span><span class="event-time">08/02/2026, 17:30:00</span></div><div class="teams"><div class="team home">Bayern Munich</div><div class="vs">vs</div><div class="team away">TSG Hoffenheim</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Bayern Munich: <strong>1.24</strong></span><span class="outcome">TSG Hoffenheim: <strong>8.5</strong></span><span class="outcome">Draw: <strong>7</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">Bayern Munich: <strong>1.26</strong></span><span class="outcome">TSG Hoffenheim: <strong>8</strong></span><span class="outcome">Draw: <strong>6.5</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">BetOnline.ag</span><div class="outcomes"><span class="outcome">Bayern Munich: <strong>1.27</strong></span><span class="outcome">TSG Hoffenheim: <strong>8.2</strong></span><span class="outcome">Draw: <strong>6.95</strong></span></div></div></div><a href="https://polymarket.com/search?q=Bayern%20Munich%20TSG%20Hoffenheim" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">Ligue 1 - France</span><span class="event-time">08/02/2026, 15:00:00</span></div><div class="teams"><div class="team home">Nice</div><div class="vs">vs</div><div class="team away">AS Monaco</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">AS Monaco: <strong>2.05</strong></span><span class="outcome">Nice: <strong>3.2</strong></span><span class="outcome">Draw: <strong>3.8</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">BetMGM</span><div class="outcomes"><span class="outcome">AS Monaco: <strong>2.15</strong></span><span class="outcome">Nice: <strong>3</strong></span><span class="outcome">Draw: <strong>3.8</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">AS Monaco: <strong>2.1</strong></span><span class="outcome">Nice: <strong>3.2</strong></span><span class="outcome">Draw: <strong>3.85</strong></span></div></div></div><a href="https://polymarket.com/search?q=Nice%20AS%20Monaco" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">Ligue 1 - France</span><span class="event-time">08/02/2026, 17:15:00</span></div><div class="teams"><div class="team home">Angers</div><div class="vs">vs</div><div class="team away">Toulouse</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Angers: <strong>3.8</strong></span><span class="outcome">Toulouse: <strong>2.15</strong></span><span class="outcome">Draw: <strong>3</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">BetMGM</span><div class="outcomes"><span class="outcome">Angers: <strong>3.6</strong></span><span class="outcome">Toulouse: <strong>2.15</strong></span><span class="outcome">Draw: <strong>3.1</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">Angers: <strong>3.6</strong></span><span class="outcome">Toulouse: <strong>2.2</strong></span><span class="outcome">Draw: <strong>3.15</strong></span></div></div></div><a href="https://polymarket.com/search?q=Angers%20Toulouse" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">Ligue 1 - France</span><span class="event-time">08/02/2026, 17:15:00</span></div><div class="teams"><div class="team home">Auxerre</div><div class="vs">vs</div><div class="team away">Paris FC</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Auxerre: <strong>2.45</strong></span><span class="outcome">Paris FC: <strong>2.95</strong></span><span class="outcome">Draw: <strong>3.2</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">BetMGM</span><div class="outcomes"><span class="outcome">Auxerre: <strong>2.45</strong></span><span class="outcome">Paris FC: <strong>2.95</strong></span><span class="outcome">Draw: <strong>3.2</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">Auxerre: <strong>2.5</strong></span><span class="outcome">Paris FC: <strong>3</strong></span><span class="outcome">Draw: <strong>3.1</strong></span></div></div></div><a href="https://polymarket.com/search?q=Auxerre%20Paris%20FC" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">Ligue 1 - France</span><span class="event-time">08/02/2026, 17:15:00</span></div><div class="teams"><div class="team home">Le Havre</div><div class="vs">vs</div><div class="team away">Strasbourg</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Le Havre: <strong>4.4</strong></span><span class="outcome">Strasbourg: <strong>1.8</strong></span><span class="outcome">Draw: <strong>3.7</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">BetMGM</span><div class="outcomes"><span class="outcome">Le Havre: <strong>4.1</strong></span><span class="outcome">Strasbourg: <strong>1.87</strong></span><span class="outcome">Draw: <strong>3.6</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">Le Havre: <strong>4.2</strong></span><span class="outcome">Strasbourg: <strong>1.87</strong></span><span class="outcome">Draw: <strong>3.7</strong></span></div></div></div><a href="https://polymarket.com/search?q=Le%20Havre%20Strasbourg" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div><div class="event-card"><div class="event-header"><span class="sport-tag">Ligue 1 - France</span><span class="event-time">08/02/2026, 20:45:00</span></div><div class="teams"><div class="team home">Paris Saint Germain</div><div class="vs">vs</div><div class="team away">Marseille</div></div><div class="odds-section"><div class="bookmaker"><span class="bookmaker-name">FanDuel</span><div class="outcomes"><span class="outcome">Marseille: <strong>6.5</strong></span><span class="outcome">Paris Saint Germain: <strong>1.43</strong></span><span class="outcome">Draw: <strong>5.1</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">BetMGM</span><div class="outcomes"><span class="outcome">Marseille: <strong>6</strong></span><span class="outcome">Paris Saint Germain: <strong>1.44</strong></span><span class="outcome">Draw: <strong>5.25</strong></span></div></div><div class="bookmaker"><span class="bookmaker-name">DraftKings</span><div class="outcomes"><span class="outcome">Marseille: <strong>6</strong></span><span class="outcome">Paris Saint Germain: <strong>1.47</strong></span><span class="outcome">Draw: <strong>5</strong></span></div></div></div><a href="https://polymarket.com/search?q=Paris%20Saint%20Germain%20Marseille" target="_blank" rel="noopener noreferrer" class="polymarket-link">Search on Polymarket ↗</a></div></div></div></div>
+    <script type="module" src="./Sports Scanner html_files/main.jsx"></script>
+  
+
+</body></html>
